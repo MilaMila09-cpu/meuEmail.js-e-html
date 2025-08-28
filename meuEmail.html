@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Extrair E-mail</title>
+</head>
+<body>
+  <h2>Extrator de E-mail</h2>
+
+  <label for="email">Digite um e-mail:</label>
+  <input type="text" id="email" placeholder="exemplo@dominio.com">
+  <button onclick="extrairEmail()">Extrair</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function extrairEmail() {
+      // Pegando o valor do input
+      let email = document.getElementById("email").value;
+
+      // Verificando se contém '@'
+      if (email.includes("@")) {
+        let partes = email.split("@");
+        let nomeUsuario = partes[0];
+        let dominio = partes[1];
+
+        // Exibindo o resultado
+        document.getElementById("resultado").innerHTML =
+          "Nome de usuário: " + nomeUsuario + "<br>Domínio: " + dominio;
+      } else {
+        // Caso o e-mail seja inválido
+        document.getElementById("resultado").innerHTML =
+          "Por favor, insira um e-mail que funcione.";
+      }
+    }
+  </script>
+</body>
+</html>
